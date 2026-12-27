@@ -1,7 +1,7 @@
 """
-Inherit from lm-evaluation-harness/lm_eval/models/huggingface.py to load linearized models
+Load linearized models with the bundled Hugging Face adapter.
 """
-from lm_eval.models.huggingface import AutoCausalLM
+from .models_huggingface import AutoCausalLM
 from src.model.modeling_llama import LolcatsLlamaForCausalLM as LOLCATS_LLAMA_MODEL_CLASS
 from src.model.modeling_mistral import LolcatsMistralForCausalLM as LOLCATS_MISTRAL_MODEL_CLASS
 
