@@ -93,17 +93,16 @@ def get_lm_eval_model(model_kwargs: dict,  # model_loader.loading_kwargs
     lm_kwargs['output_hidden_states'] = False
 
     print('-> Loading as lm-evaluation-harness model')
+    if path_to_lm_eval_harness not in sys.path:
+        sys.path.append(path_to_lm_eval_harness)
     if hedgehog_model:
         if 'mistral' in lm_kwargs['pretrained']:
             from lm_eval_harness.models import LolcatsMistralForCausalLM as ModelClass
         else:
             from lm_eval_harness.models import LolcatsLlamaForCausalLM as ModelClass
-        lm = ModelClass.create_from_arg_string('', lm_kwargs)
     else:
-        sys.path.append(path_to_lm_eval_harness)
-        from lm_eval.models import get_model
-        lm = get_model('hf-causal-experimental').create_from_arg_string('', lm_kwargs)
-    return lm
+        from lm_eval_harness.models_huggingface import AutoCausalLM as ModelClass
+    return ModelClass.create_from_arg_string('', lm_kwargs)
 
 
 def load_model_from_config(model_config_name: str,

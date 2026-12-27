@@ -190,9 +190,8 @@ def get_lm_eval_lolcats_model(model_kwargs: dict, lolcats_model: bool = True):
         )
     else:
         sys.path.append(LM_EVALUATION_HARNESS_PATH)
-        from lm_eval.models import get_model
-        
-        lm = get_model('hf-causal-experimental').create_from_arg_string(
+        from lm_eval_harness.models_huggingface import AutoCausalLM
+        lm = AutoCausalLM.create_from_arg_string(
             '', lm_kwargs,
         )
     return lm

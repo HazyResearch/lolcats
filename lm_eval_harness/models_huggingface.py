@@ -1,6 +1,6 @@
 """
 Modified version of lm-evaluation-harness/lm_eval/models/huggingface.py
-- Replace the original with this to load pretrained models
+Imported locally so the pinned evaluation harness can remain unmodified.
 """
 import math
 import torch

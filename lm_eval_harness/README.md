@@ -21,7 +21,14 @@ pip install --upgrade --force-reinstall sacrebleu
 pip install evaluate sqlitedict scikit-learn pycountry
 ```
 
-Finally, we'll want to replace the current file in `lm-evaluation-harness/lm_eval/models/huggingface.py` with `lolcats/lm_eval_harness/models_huggingface.py` to better support loading our linearized checkpoints (some missing keyword args in the original... sorry).
+The checkpoint and model-config loaders use the bundled `lm_eval_harness/models_huggingface.py` adapter. Leave the external harness checkout unchanged.
+
+To check model loading on CPU with a tiny local checkpoint, run the following from the LoLCATs root with the pinned harness on your Python path.
+
+```bash
+PYTHONPATH="/path/to/lm-evaluation-harness:${PYTHONPATH}" python -m unittest lm_eval_harness.test_model_loading
+```
+
 ---
 
 ## Running the evaluations
